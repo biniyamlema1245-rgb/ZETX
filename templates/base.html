@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ZETX{% endblock %}</title>
+  <meta name="description" content="ZETX is a fictional growth simulation dashboard.">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='deposit-1') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar"><a class="brand" href="{{ url_for('landing') }}"><span class="brand-mark">Z</span><span>ZETX</span></a><nav class="topnav">{% if current_user %}<a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('watch_earn') }}">Watch & Earn</a><a href="{{ url_for('profile') }}">Profile</a><a href="{{ url_for('help_page') }}">Help</a><a class="nav-cta" href="{{ url_for('logout') }}">Log out</a>{% else %}<a href="{{ url_for('help_page') }}">How it works</a><a href="{{ url_for('login') }}">Sign in</a><a class="nav-cta" href="{{ url_for('register') }}">Get started</a>{% endif %}</nav><button class="menu-toggle" aria-label="Open menu">☰</button></header>
+  {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+  {% block content %}{% endblock %}
+  <footer class="footer"><span>© 2026 ZETX</span><span>Prototype • For testing purposes</span><a href="{{ url_for('help_page') }}">About the prototype</a></footer>
+</body></html>
